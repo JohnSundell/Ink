@@ -34,6 +34,17 @@ final class CodeTests: XCTestCase {
         XCTAssertEqual(html, "<pre><code class=\"language-swift\">code()\n</code></pre>")
     }
     
+    func testEmptyCodeBlockEndsAtItsClosingFence() {
+        let html = MarkdownParser().html(from: """
+        ```swift
+        ```
+
+        Text
+        """)
+
+        XCTAssertEqual(html, "<pre><code class=\"language-swift\"></code></pre><p>Text</p>")
+    }
+
     func testCodeBlockWithBackticksAndLabelNeedingTrimming() {
        // there are 2 spaces after the swift label that need trimming too
        let html = MarkdownParser().html(from: """
@@ -92,6 +103,7 @@ extension CodeTests {
             ("testInlineCode", testInlineCode),
             ("testCodeBlockWithJustBackticks", testCodeBlockWithJustBackticks),
             ("testCodeBlockWithBackticksAndLabel", testCodeBlockWithBackticksAndLabel),
+            ("testEmptyCodeBlockEndsAtItsClosingFence", testEmptyCodeBlockEndsAtItsClosingFence),
             ("testCodeBlockWithBackticksAndLabelNeedingTrimming", testCodeBlockWithBackticksAndLabelNeedingTrimming),
             ("testCodeBlockManyBackticks", testCodeBlockManyBackticks),
             ("testEncodingSpecialCharactersWithinCodeBlock", testEncodingSpecialCharactersWithinCodeBlock),
