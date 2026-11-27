@@ -24,7 +24,7 @@ internal struct CodeBlock: Fragment {
         var code = ""
 
         while !reader.didReachEnd {
-            if code.last == "\n", reader.currentCharacter == marker {
+            if code.isEmpty || code.last == "\n", reader.currentCharacter == marker {
                 let markerCount = reader.readCount(of: marker)
 
                 if markerCount == startingMarkerCount {
