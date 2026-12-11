@@ -25,6 +25,8 @@ internal struct List: Fragment {
 
     private static func read(using reader: inout Reader,
                              indentationLength: Int) throws -> List {
+        try require(!reader.didReachEnd)
+
         let startIndex = reader.currentIndex
         let isOrdered = reader.currentCharacter.isNumber
 

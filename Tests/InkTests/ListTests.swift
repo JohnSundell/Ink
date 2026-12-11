@@ -152,6 +152,13 @@ final class ListTests: XCTestCase {
 
         XCTAssertEqual(html, "<ul><li>One</li><li>Two</li><li>Three</li></ul>")
     }
+
+    func testListFollowedByIndentedBlankLine() {
+        // A list item followed by a line that contains only whitespace (and no
+        // further content) used to read past the end of the input and crash.
+        let html = MarkdownParser().html(from: "- One\n ")
+        XCTAssertEqual(html, "<ul><li>One </li></ul>")
+    }
 }
 
 extension ListTests {
@@ -170,6 +177,7 @@ extension ListTests {
             ("testUnorderedListWithInvalidMarker", testUnorderedListWithInvalidMarker),
             ("testOrderedIndentedList", testUnorderedIndentedList),
             ("testUnorderedIndentedList", testUnorderedIndentedList),
+            ("testListFollowedByIndentedBlankLine", testListFollowedByIndentedBlankLine),
         ]
     }
 }
